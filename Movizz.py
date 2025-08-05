@@ -3,14 +3,14 @@ import pickle
 import pandas as pd
 import requests
 
-# Set page config
+
 st.set_page_config(
     page_title="BingeBlitz - Movie Recommender",
     page_icon="🎞️",
     layout="wide"
 )
 
-# Custom dark CSS styling (Netflix vibes)
+
 st.markdown("""
     <style>
     /* Smooth Netflix aesthetic + glass navbar + hover posters */
@@ -195,7 +195,7 @@ if not mode:
     """, unsafe_allow_html=True)
 
 
-# Movie poster fetcher from TMDB API
+
 def fetch_poster(movie_id):
     url = f'https://api.themoviedb.org/3/movie/{movie_id}?api_key=3cc398449c6d777508432808edcaa07b'
     response = requests.get(url)
@@ -206,7 +206,7 @@ def fetch_poster(movie_id):
     else:
         return "https://via.placeholder.com/500x750?text=No+Image+Available"
 
-# Recommendation logic
+
 def recommend(movie):
     movie_index = movies[movies['title'] == movie].index[0]
     sorted_list = list(enumerate(similarity[movie_index]))
@@ -226,18 +226,18 @@ def recommend(movie):
 
     return recommended_movies, recommended_posters
 
-# Load pickled data
+
 movie_dict = pickle.load(open('movie_dict.pkl', 'rb'))
 movies = pd.DataFrame(movie_dict)
 similarity = pickle.load(open('similarity.pkl', 'rb'))
 
-# App Title
+
 st.title("🎞️ BingeBlitz")
 
-# Movie selector
+
 Movie_name = st.selectbox("Select a movie you like 🎬", movies['title'].values)
 
-# On button click, recommend
+
 if st.button('Recommend'):
     names, posters = recommend(Movie_name)
     cols = st.columns(5)
@@ -245,4 +245,3 @@ if st.button('Recommend'):
         with cols[i % 5]:
             st.image(posters[i], use_container_width=True)
             st.markdown(f"<div class='movie-title'>{names[i]}</div>", unsafe_allow_html=True)
-            
