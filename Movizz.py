@@ -5,7 +5,7 @@ import requests
 
 
 st.set_page_config(
-    page_title="BingeBlitz - Movie Recommender",
+    page_title="FilmFinder - Movie Recommender",
     page_icon="🎞️",
     layout="wide"
 )
@@ -232,7 +232,7 @@ movies = pd.DataFrame(movie_dict)
 similarity = pickle.load(open('similarity.pkl', 'rb'))
 
 
-st.title("🎞️ BingeBlitz")
+st.title("🎞️ MOVIE-RECOMMENDER")
 
 
 Movie_name = st.selectbox("Select a movie you like 🎬", movies['title'].values)
@@ -243,5 +243,5 @@ if st.button('Recommend'):
     cols = st.columns(5)
     for i in range(len(names)):
         with cols[i % 5]:
-            st.image(posters[i], use_container_width=True)
+            st.image(posters[i], use_column_width=True)
             st.markdown(f"<div class='movie-title'>{names[i]}</div>", unsafe_allow_html=True)
